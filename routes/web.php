@@ -1,9 +1,27 @@
 <?php
-use Illuminate\Support\Facades\Route;
-use App\Livewire\GameInterface;
 
-Route::get('/', function () { return redirect()->route('login'); });
+use BlackNova\Controllers\HomeController;
+use BlackNova\Controllers\AuthController;
+use BlackNova\Controllers\GameController;
 
-Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
-    Route::get('/game', GameInterface::class)->name('game');
-});
+/** @var \BlackNova\Core\Router $router */
+$router = $this->router;
+
+// Home
+$router->get('/', [HomeController::class, 'index']);
+
+// Authentication
+$router->get('/login', [AuthController::class, 'showLogin']);
+$router->post('/login', [AuthController::class, 'login']);
+$router->get('/register', [AuthController::class, 'showRegister']);
+$router->post('/register', [AuthController::class, 'register']);
+$router->get('/logout', [AuthController::class, 'logout']);
+
+// Game
+$router->get('/game', [GameController::class, 'index']);
+$router->post('/game/move', [GameController::class, 'move']);
+$router->post('/game/trade', [GameController::class, 'trade']);
+$router->post('/game/attack', [GameController::class, 'attack']);
+$router->post('/game/upgrade', [GameController::class, 'upgrade']);
+$router->get('/game/rankings', [GameController::class, 'rankings']);
+$router->get('/game/stats', [GameController::class, 'stats']);

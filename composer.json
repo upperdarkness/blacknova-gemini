@@ -1,0 +1,16 @@
+{
+    "name": "blacknova/traders",
+    "description": "BlackNova Traders - Space Trading Game",
+    "type": "project",
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "BlackNova\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}
